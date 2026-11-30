@@ -1,43 +1,20 @@
 import React from "react"
 import { Container, Modal, Row, Col, Button } from "react-bootstrap"
-import styled from "styled-components"
-import { ReactComponent as GithubSVG } from "../assets/github.svg"
-import { ReactComponent as LinkSVG } from "../assets/link.svg"
+import { styled } from "styled-components"
+import githubIcon from "../assets/github.svg"
+import linkIcon from "../assets/link.svg"
+
 const CardImage = styled.img`
   width: 100%;
   height: 20rem;
   object-fit: contain;
   margin-bottom: 40px;
-  /*  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: ; */
   @media (max-width: 575.98px) {
     height: 10rem;
-  } ;
+  }
 `
-const SingleModal = ({ show, handleClose, project }) => {
-  const ProjectLink = () => {
-    if (project.link) {
-      return (
-        <a className="project-icon" href={project.link}>
-          <LinkSVG stroke="black" width="30px" height="30px" />
-        </a>
-      )
-    }
-    return null
-  }
 
-  const ProjectGithub = () => {
-    if (project.github) {
-      return (
-        <a className="project-icon" href={project.github}>
-          <GithubSVG width="30px" height="30px" />
-        </a>
-      )
-    }
-    return null
-  }
+const SingleModal = ({ show, handleClose, project }) => {
   return (
     <Modal
       centered
@@ -50,7 +27,7 @@ const SingleModal = ({ show, handleClose, project }) => {
       </Modal.Header>
       <Modal.Body>
         <Container>
-          <CardImage src={project.image || "https://picsum.photos/1920/1080"} />
+          <CardImage src={project.image} alt={project.title} />
 
           <Row>
             <Col>
@@ -80,8 +57,16 @@ const SingleModal = ({ show, handleClose, project }) => {
         </Container>
       </Modal.Body>
       <Modal.Footer className="justify-content-center">
-        <ProjectLink />
-        <ProjectGithub />
+        {project.link && (
+          <a className="project-icon" href={project.link}>
+            <img src={linkIcon} width="30" height="30" alt="Project link" />
+          </a>
+        )}
+        {project.github && (
+          <a className="project-icon" href={project.github}>
+            <img src={githubIcon} width="30" height="30" alt="GitHub repository" />
+          </a>
+        )}
         <Button className="closebutton" onClick={handleClose}>
           Close
         </Button>
@@ -89,4 +74,5 @@ const SingleModal = ({ show, handleClose, project }) => {
     </Modal>
   )
 }
+
 export default SingleModal

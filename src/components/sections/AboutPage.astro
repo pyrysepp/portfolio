@@ -1,0 +1,39 @@
+---
+import dashphoto from "../../assets/dashphoto.png"
+import ShapeDivider from "../ShapeDivider.astro"
+---
+
+<div class="about-section-container">
+  <ShapeDivider className="custom-shape-divider-bottom-1616874816" />
+  <div class="container" id="about">
+    <div class="row">
+      <div class="col"></div>
+      <div class="col about-col header-col">
+        <h2>About <span class="red-header">Me</span></h2>
+      </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-lg-2">
+      <div class="col about-col">
+        <img
+          alt="image of me"
+          class="rounded about-img-dash"
+          src={dashphoto.src}
+        />
+      </div>
+      <div class="col about-col">
+        <p>
+          Information networks masters student majoring software engineering
+          and architectures. Im a pretty normal guy who enjoys spending time and
+          doing all sorts of different activities with my friends.
+        </p>
+        <p>
+          I have a quite active lifestyle which involves doing all sorts of
+          sports. I love running and exploring nature. However, sometimes I like
+          to relax, drink tea and watch some Netflix or read some interesting
+          book.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

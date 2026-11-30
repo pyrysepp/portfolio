@@ -1,6 +1,7 @@
 import React, { useState } from "react"
-import styled from "styled-components"
+import { styled } from "styled-components"
 import SingleModal from "./Modal"
+
 const CardContainer = styled.div`
   display: flex;
   background-color: #ffffff;
@@ -21,8 +22,6 @@ const CardContainer = styled.div`
     cursor: pointer;
     background-color: #ef233c;
   }
-  &:hover > img {
-  }
   &:hover > .card-title {
     color: white;
   }
@@ -33,22 +32,16 @@ const CardImage = styled.img`
   height: 100%;
   object-fit: cover;
   border-radius: 10px 10px 0 0;
-  /*  position: absolute;
-  top: 0;
-  left: 0;
-  
-  z-index: ; */
 `
 
 const Card = ({ project }) => {
   const [show, setShow] = useState(false)
   const handleClose = () => setShow(false)
-
   const handleOpen = () => setShow(true)
 
   return (
     <CardContainer onClick={handleOpen}>
-      <CardImage src={project.image || "https://picsum.photos/1920/1080"} />
+      <CardImage src={project.image} alt={project.title} />
       <div className="card-title">{project.title}</div>
       <div onClick={(e) => e.stopPropagation()}>
         <SingleModal project={project} show={show} handleClose={handleClose} />

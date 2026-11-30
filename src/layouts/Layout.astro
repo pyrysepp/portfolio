@@ -1,0 +1,38 @@
+---
+import "bootstrap/dist/css/bootstrap.min.css"
+import "../styles/App.css"
+import Navigation from "../components/Navigation.jsx"
+import Footer from "../components/Footer.astro"
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/")
+const { title = "Pyry Seppälä" } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="Pyry Seppälä" />
+    <meta
+      name="description"
+      content="Pyry Seppälä's portfolio: student, aspiring software developer and designer."
+    />
+    <link rel="icon" href={`${base}favicon.ico`} />
+    <link rel="manifest" href={`${base}site.webmanifest`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans:400"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <Navigation client:load />
+    <slot />
+    <Footer />
+  </body>
+</html>
